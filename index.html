@@ -128,7 +128,7 @@ footer a{color:#fff}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/"><img src="go4guru-logo.png" alt="Go4Guru" width="150" height="38"></a>
-    <a class="pill-btn" href="#demo-form">Free Demo</a>
+    <a class="pill-btn" href="#demo-form">Free Trial</a>
   </div>
 </header>
 <div class="trustbar">Trusted by US Indian Families Since 2007 | 500,000+ Live Sessions</div>
@@ -155,16 +155,16 @@ footer a{color:#fff}
       <li>🎓 Grades 1–12 • All Skill Levels</li>
     </ul>
 
-    <a class="btn" href="#demo-form">Book Your Free 1-on-1 Demo Class →</a>
+    <a class="btn" href="#demo-form">Get Free Trial &amp; Slot Info →</a>
   </div>
 </div>
 
-<!-- SECTION 3: booking form -->
+<!-- SECTION 3: enquiry form (3 visible fields) -->
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="card" id="demo-form">
       <div id="formBox">
-        <h2>Meet Your Child’s Dance Mentor — Free 1-on-1 Trial</h2>
+        <h2>Get Free Trial Details &amp; Available US Slots</h2>
         <p class="formsub">Flexible EST, CST &amp; PST Evening &amp; Weekend Slots • Serving Families Across All US States</p>
 
         <form id="demoForm" novalidate>
@@ -176,14 +176,8 @@ footer a{color:#fff}
           <label for="parent_name">Parent or Guardian Name</label>
           <input id="parent_name" name="parent_name" type="text" required autocomplete="name">
 
-          <label for="phone">US Mobile Number</label>
+          <label for="phone">US Mobile / WhatsApp Number</label>
           <input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+1 (555) 123-4567">
-
-          <label for="email">Email Address</label>
-          <input id="email" name="email" type="email" inputmode="email" required autocomplete="email">
-
-          <label for="state">State</label>
-          <select id="state" name="state" required autocomplete="address-level1"><option value="">Select your state</option></select>
 
           <label for="dance">Which dance class is your child interested in?</label>
           <select id="dance" name="dance" required>
@@ -196,18 +190,21 @@ footer a{color:#fff}
             <option>Not Sure Yet</option>
           </select>
 
+          <!-- Hidden blank fields keep the Email and State sheet columns unchanged -->
+          <input id="email" name="email" type="hidden" value="">
+          <input id="state" name="state" type="hidden" value="">
           <input type="hidden" name="country" value="United States">
 
           <div class="msg err" id="err" role="alert"></div>
-          <button type="submit" id="submitBtn" class="btn">Get My Free Trial Class</button>
+          <button type="submit" id="submitBtn" class="btn">Get Free Trial &amp; Slot Info</button>
 
-          <p class="fine">By submitting, you agree that Go4Guru may contact you by phone, text, or email to schedule your free demo. View our <a href="https://www.go4guru.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+          <p class="fine">By submitting, you agree that Go4Guru may text or call you with free trial details and available US time slots. View our <a href="https://www.go4guru.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         </form>
       </div>
 
       <div class="ok" id="okBox" role="status">
-        <h3>Thank you! Demo requested</h3>
-        <p>Our team will contact you within 24 hours to confirm your child’s preferred dance class and schedule the free demo.</p>
+        <h3>Thank you! Request received</h3>
+        <p>Our academic advisor will text or call you within 24 hours with free trial details and available US time slots.</p>
       </div>
     </div>
   </div>
@@ -215,14 +212,14 @@ footer a{color:#fff}
 
 <!-- SECTION 4: testimonials
      Put the REAL date of each review in data-date as YYYY-MM-DD (example: data-date="2026-11-30").
-     Leave it empty and no time label is shown for that review. -->
+     Leave it empty (or invalid) and no time label is shown for that review. -->
 <section>
   <div class="wrap">
     <h2 class="title">What Indian Parents Across the USA Say</h2>
     <p class="intro">We are deeply grateful to the wonderful families across the USA who trust us with their children’s cultural learning journey.</p>
 
     <div class="grid">
-      <div class="t"><p>"Our kids are very happy to attend Go4Guru Online Classes. The teachers are very friendly and they explain the subjects very well. We are very happy with the service provided by Go4Guru. Thank you Go4Guru."</p><b>Dhilipan Sivakumar</b><small>Parent in Texas, USA (Verified Go4Guru Review)</small><small class="when" data-date="2026-11-28" hidden></small></div>
+      <div class="t"><p>"Our kids are very happy to attend Go4Guru Online Classes. The teachers are very friendly and they explain the subjects very well. We are very happy with the service provided by Go4Guru. Thank you Go4Guru."</p><b>Dhilipan Sivakumar — Parent</b><small>Texas, USA (Verified Go4Guru Review)</small><small class="when" data-date="2026-11-28" hidden></small></div>
       <div class="t"><p>"Finding a dedicated 1-on-1 Bharatanatyam teacher in New Jersey without driving an hour in evening traffic felt impossible until we found Go4Guru. My daughter has learned her adavus and mudras with so much patience and structure."</p><b>Priya Subramanian</b><small>Edison, New Jersey (Bharatanatyam • Grade 4)</small><small class="when" data-date="2026-11-17" hidden></small></div>
       <div class="t"><p>"My daughter started Kathak with zero prior experience, and her mentor made every online class engaging and easy to follow. Practicing footwork and rhythm right from our living room fits our PST evening schedule effortlessly."</p><b>Ananya &amp; Karthik Nair</b><small>Fremont, California (Kathak • Grade 6)</small><small class="when" data-date="2026-11-01" hidden></small></div>
     </div>
@@ -231,7 +228,7 @@ footer a{color:#fff}
       <div class="t"><p>"Our son looks forward to his weekly Bollywood dance session every single week. The 1-on-1 attention keeps him active, smiling, and confident while learning real choreography."</p><b>Sneha Deshmukh</b><small>Ashburn, Virginia (Bollywood Dance • Grade 3)</small><small class="when" data-date="2026-10-13" hidden></small></div>
       <div class="t"><p>"Living in the US, we really wanted our kids to stay connected to Indian classical arts. Go4Guru’s Kuchipudi mentor explains the meaning behind every expression and posture so clearly over live video."</p><b>Meenakshi Rao</b><small>Naperville, Illinois (Kuchipudi • Grade 5)</small><small class="when" data-date="2026-10-20" hidden></small></div>
       <div class="t"><p>"Between school homework and weekend activities, flexible scheduling was a must for us. Go4Guru matched us with an amazing Odissi teacher who fits right into our EST evening routine."</p><b>Deepak &amp; Kavita Patel</b><small>Atlanta, Georgia (Odissi • Grade 7)</small><small class="when" data-date="2026-10-03" hidden></small></div>
-      <div class="t"><p>"Both of our children take live 1-on-1 online lessons with Go4Guru. The free demo class showed us right away how warm and qualified the mentors are—we couldn't ask for a better experience."</p><b>Roshni Menon</b><small>Seattle, Washington (Bharatanatyam &amp; Bollywood • Grades 2 &amp; 5)</small><small class="when" data-date="2026-09-31" hidden></small></div>
+      <div class="t"><p>"Both of our children take live 1-on-1 online lessons with Go4Guru. The free demo class showed us right away how warm and qualified the mentors are—we couldn't ask for a better experience."</p><b>Roshni Menon</b><small>Seattle, Washington (Bharatanatyam &amp; Bollywood • Grades 2 &amp; 5)</small><small class="when" data-date="2026-09-30" hidden></small></div>
     </div>
 
     <button type="button" class="btn ghost" id="moreBtn" aria-expanded="false" aria-controls="moreReviews">Show More Parent Reviews</button>
@@ -267,7 +264,7 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>Ready to See Your Child Dance From Home?</h2>
     <p>Book a free 1-on-1 demo class with an experienced Go4Guru mentor today.</p>
-    <a class="btn" href="#demo-form">Book Your Free Demo Class ↑</a>
+    <a class="btn" href="#demo-form">Get Free Trial &amp; Slot Info ↑</a>
   </div>
 </div>
 
@@ -283,24 +280,12 @@ footer a{color:#fff}
   </div>
 </footer>
 
-<div id="stickyBar"><a class="btn" href="#demo-form">Book Free 1-on-1 Demo →</a></div>
+<div id="stickyBar"><a class="btn" href="#demo-form">Free Trial &amp; Slots →</a></div>
 
 <script>
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC02VxhmWgGUEL0ro0Di1uU9aAUk2KvMY0qg1JcSdgwMsw8GnaBD7jDJl8ZqJ2VGUR/exec";
 
-/* State dropdown: top states first, then the rest */
-var topStates = "California,Texas,New Jersey,New York,Virginia,Illinois,Georgia,Massachusetts,Washington,Pennsylvania,Florida,North Carolina".split(",");
-var otherStates = "Alabama,Alaska,Arizona,Arkansas,Colorado,Connecticut,Delaware,District of Columbia,Hawaii,Idaho,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Mexico,North Dakota,Ohio,Oklahoma,Oregon,Rhode Island,South Carolina,South Dakota,Tennessee,Utah,Vermont,West Virginia,Wisconsin,Wyoming".split(",");
-var stateSel = document.getElementById("state");
-function addGroup(label, list){
-  var g = document.createElement("optgroup"); g.label = label;
-  list.forEach(function(s){ var o = document.createElement("option"); o.textContent = s; g.appendChild(o); });
-  stateSel.appendChild(g);
-}
-addGroup("Popular states", topStates);
-addGroup("All other states", otherStates);
-
-/* Form submission (unchanged logic) */
+/* Form submission (same logic; email and state go through as blank hidden fields) */
 var form = document.getElementById("demoForm");
 
 form.addEventListener("submit", function(e){
@@ -350,7 +335,7 @@ form.addEventListener("submit", function(e){
   .catch(function(){
 
     btn.disabled = false;
-    btn.textContent = "Get My Free Trial Class";
+    btn.textContent = "Get Free Trial & Slot Info";
 
     err.textContent = "Sorry, something went wrong. Please try again.";
     err.style.display = "block";
@@ -359,10 +344,14 @@ form.addEventListener("submit", function(e){
 
 });
 
-/* Review dates: shows "X days ago" from the REAL date typed in data-date (YYYY-MM-DD). Empty = hidden. */
+/* Review dates: shows "X days ago" from the REAL date typed in data-date (YYYY-MM-DD).
+   Empty or impossible dates show no label. */
 Array.prototype.forEach.call(document.querySelectorAll(".when"), function(el){
-  var d = new Date(el.getAttribute("data-date") + "T12:00:00");
-  if (isNaN(d.getTime())) return;
+  var p = (el.getAttribute("data-date") || "").split("-");
+  if (p.length !== 3) return;
+  var y = +p[0], m = +p[1], dd = +p[2];
+  var d = new Date(y, m - 1, dd, 12);
+  if (d.getFullYear() !== y || d.getMonth() !== m - 1 || d.getDate() !== dd) return;
   var days = Math.floor((Date.now() - d.getTime()) / 86400000);
   if (days < 0) return;
   var t;
@@ -371,7 +360,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".when"), function(el){
   else if (days < 7) t = days + " days ago";
   else if (days === 7) t = "1 week ago";
   else if (days <= 30) t = days + " days ago";
-  else { var m = Math.floor(days / 30); t = m + (m === 1 ? " month ago" : " months ago"); }
+  else { var mo = Math.floor(days / 30); t = mo + (mo === 1 ? " month ago" : " months ago"); }
   el.textContent = t;
   el.hidden = false;
 });
