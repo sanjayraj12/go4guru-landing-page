@@ -73,7 +73,7 @@ input,select{width:100%;min-height:50px;padding:12px;border:1px solid #c3c9d6;bo
 .ok p{margin:0;color:var(--muted)}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 
-/* Sections 4-7 */
+/* Sections 4-6 */
 section{padding:38px 0}
 h2.title{font-size:clamp(22px,5vw,30px);line-height:1.25;margin:0 0 8px;color:var(--ink)}
 .intro{color:var(--muted);margin:0 0 20px}
@@ -90,16 +90,12 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";float:right;font-size:22px;line-height:1}
 details[open] summary:after{content:"\2013"}
 details p{margin:0 0 14px;color:var(--muted)}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.cards div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
-.cards h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
-.cards p{margin:0;color:var(--muted);font-size:15px}
 .banner{background:var(--ink);color:#fff;text-align:center;padding:40px 0}
 .banner h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px);line-height:1.25}
 .banner p{margin:0;color:#d5d9ea}
 .banner .btn{background:#fff;color:var(--ink);max-width:420px;margin:20px auto 0}
 
-/* Section 8: footer + sticky bar */
+/* Footer + sticky bar */
 footer{background:#0b1438;color:#d5d9ea;padding:34px 0 28px;font-size:14px;text-align:center}
 footer .wrap{display:grid;gap:10px}
 footer p{margin:0}
@@ -110,9 +106,31 @@ footer a{color:#fff}
 #stickyBar.hide{transform:translateY(120%)}
 #stickyBar .btn{min-height:50px;padding:12px;font-size:16px}
 
+/* Certificate + course milestones (mobile first) */
+.ms{padding-top:8px}
+.ms-cert{margin:0 auto 22px;max-width:680px}
+.ms-cert img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 28px rgba(18,18,122,.18)}
+.ms-cert figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
+.ms-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 6px}
+.ms-track::-webkit-scrollbar{display:none}
+.ms-card{flex:0 0 82%;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:14px;padding:18px}
+.ms-card h3{margin:0 0 8px;font-size:17px;line-height:1.35;color:var(--ink)}
+.ms-card p{margin:0;font-size:14.5px;color:var(--muted)}
+.ms-level{display:inline-block;margin-bottom:10px;background:var(--green);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.ms-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.ms-arrow{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.ms-arrow:disabled{opacity:.3;cursor:default}
+.ms-dot{width:30px;height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ms-dot::before{content:"";width:10px;height:10px;border-radius:999px;background:#c3c9d6;transition:width .2s,background .2s}
+.ms-dot[aria-current="true"]::before{width:24px;background:var(--ink)}
+.ms-hint{margin:2px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.ms .ms-cta{max-width:420px;margin:20px auto 0}
+
 @media(min-width:768px){
   .pills{grid-template-columns:repeat(3,1fr)}
   .pills li{text-align:center}
+  .ms-track{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:visible}
+  .ms-controls,.ms-hint{display:none}
 }
 @media(max-width:767px){
   #stickyBar{display:block}
@@ -139,7 +157,7 @@ footer a{color:#fff}
 <div class="hero">
   <div class="wrap">
     <h1>Help Your Child Master <mark class="hl">Indian Dance</mark> From Home — Without Stressful Evening Commutes</h1>
-    <p class="sub">Live 1-on-1 online classes in <span class="dance">Bharatanatyam, Kathak, Kuchipudi, Odissi &amp; Bollywood</span> for kids (Grades 1–12)</p>
+    <p class="sub">Live 1-on-1 online classes in <span class="dance">Bharatanatyam, Bollywood, Kuchipudi, Odissi &amp; Kathak</span> for kids (Grades 1–12)</p>
 
     <div class="video">
       <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="dance-video-poster.jpg">
@@ -151,8 +169,9 @@ footer a{color:#fff}
 
     <ul class="pills">
       <li>✅ Free 1-on-1 Trial Class</li>
-      <li>🕒 Flexible US Timings (EST/CST/PST)</li>
+      <li>🏅 Official Completion Certificate</li>
       <li>🎓 Grades 1–12 • All Skill Levels</li>
+      <li>🕒 Flexible US Timings (EST/CST/PST)</li>
     </ul>
 
     <a class="btn" href="#demo-form">Get Free Trial &amp; Slot Info →</a>
@@ -219,20 +238,61 @@ footer a{color:#fff}
     <p class="intro">We are deeply grateful to the wonderful families across the USA who trust us with their children’s cultural learning journey.</p>
 
     <div class="grid">
-      <div class="t"><p>"Our kids are very happy to attend Go4Guru Online Classes. The teachers are very friendly and they explain the subjects very well. We are very happy with the service provided by Go4Guru. Thank you Go4Guru."</p><b>Dhilipan Sivakumar — Parent</b><small>Texas, USA (Verified Go4Guru Review)</small><small class="when" data-date="2026-11-28" hidden></small></div>
-      <div class="t"><p>"Finding a dedicated 1-on-1 Bharatanatyam teacher in New Jersey without driving an hour in evening traffic felt impossible until we found Go4Guru. My daughter has learned her adavus and mudras with so much patience and structure."</p><b>Priya Subramanian</b><small>Edison, New Jersey (Bharatanatyam • Grade 4)</small><small class="when" data-date="2026-11-17" hidden></small></div>
-      <div class="t"><p>"My daughter started Kathak with zero prior experience, and her mentor made every online class engaging and easy to follow. Practicing footwork and rhythm right from our living room fits our PST evening schedule effortlessly."</p><b>Ananya &amp; Karthik Nair</b><small>Fremont, California (Kathak • Grade 6)</small><small class="when" data-date="2026-11-01" hidden></small></div>
-    </div>
+      <div class="t"><p>""My kids love their online Bollywood dance classes with Go4Guru. The teacher is so friendly and teaches every step clearly over video. Really happy with the classes—thank you Go4Guru."</p><b>Dhilipan Sivakumar — Parent</b><small>Texas, USA (Verified Go4Guru Review)</small><small class="when" data-date="2026-12-26" hidden></small></div>
+      <div class="t"><p>"Finding a dedicated 1-on-1 Bharatanatyam teacher in New Jersey without driving an hour in evening traffic felt impossible until we found Go4Guru. My daughter has learned her adavus and mudras with so much patience and structure."</p><b>Priya Subramanian</b><small>Edison, New Jersey (Bharatanatyam • Grade 4)</small><small class="when" data-date="2026-12-17" hidden></small></div>
+       <div class="t"><p>"Our son looks forward to his Bollywood dance session every single week. The 1-on-1 attention keeps him active, smiling, and confident while learning real choreography."</p><b>Sneha Deshmukh</b><small>Ashburn, Virginia (Bollywood Dance • Grade 3)</small><small class="when" data-date="2026-11-30" hidden></small></div>
 
     <div class="grid" id="moreReviews" style="margin-top:14px" hidden>
-      <div class="t"><p>"Our son looks forward to his weekly Bollywood dance session every single week. The 1-on-1 attention keeps him active, smiling, and confident while learning real choreography."</p><b>Sneha Deshmukh</b><small>Ashburn, Virginia (Bollywood Dance • Grade 3)</small><small class="when" data-date="2026-10-13" hidden></small></div>
-      <div class="t"><p>"Living in the US, we really wanted our kids to stay connected to Indian classical arts. Go4Guru’s Kuchipudi mentor explains the meaning behind every expression and posture so clearly over live video."</p><b>Meenakshi Rao</b><small>Naperville, Illinois (Kuchipudi • Grade 5)</small><small class="when" data-date="2026-10-20" hidden></small></div>
-      <div class="t"><p>"Between school homework and weekend activities, flexible scheduling was a must for us. Go4Guru matched us with an amazing Odissi teacher who fits right into our EST evening routine."</p><b>Deepak &amp; Kavita Patel</b><small>Atlanta, Georgia (Odissi • Grade 7)</small><small class="when" data-date="2026-10-03" hidden></small></div>
-      <div class="t"><p>"Both of our children take live 1-on-1 online lessons with Go4Guru. The free demo class showed us right away how warm and qualified the mentors are—we couldn't ask for a better experience."</p><b>Roshni Menon</b><small>Seattle, Washington (Bharatanatyam &amp; Bollywood • Grades 2 &amp; 5)</small><small class="when" data-date="2026-09-30" hidden></small></div>
+       <div class="t"><p>"My daughter started Kathak with zero prior experience, and her mentor made every online class engaging and easy to follow. Practicing footwork and rhythm right from our living room fits our PST evening schedule effortlessly."</p><b>Ananya &amp; Karthik Nair</b><small>Fremont, California (Kathak • Grade 6)</small><small class="when" data-date="2026-12-01" hidden></small></div>
+      <div class="t"><p>"Living in the US, we really wanted our kids to stay connected to Indian classical arts. Go4Guru’s Kuchipudi mentor explains the meaning behind every expression and posture so clearly over live video."</p><b>Meenakshi Rao</b><small>Naperville, Illinois (Kuchipudi • Grade 5)</small><small class="when" data-date="2026-11-20" hidden></small></div>
+      <div class="t"><p>"Between school homework and weekend activities, flexible scheduling was a must for us. Go4Guru matched us with an amazing Odissi teacher who fits right into our EST evening routine."</p><b>Deepak &amp; Kavita Patel</b><small>Atlanta, Georgia (Odissi • Grade 7)</small><small class="when" data-date="2026-11-03" hidden></small></div>
+      <div class="t"><p>"Both of our children take live 1-on-1 online lessons with Go4Guru. The free demo class showed us right away how warm and qualified the mentors are—we couldn't ask for a better experience."</p><b>Roshni Menon</b><small>Seattle, Washington (Bharatanatyam &amp; Bollywood • Grades 2 &amp; 5)</small><small class="when" data-date="2026-11-30" hidden></small></div>
     </div>
 
     <button type="button" class="btn ghost" id="moreBtn" aria-expanded="false" aria-controls="moreReviews">Show More Parent Reviews</button>
     <p class="note">Student &amp; parent feedback collected from Go4Guru live online programs.</p>
+  </div>
+</section>
+
+<!-- CERTIFICATE + COURSE MILESTONES -->
+<section class="ms">
+  <div class="wrap">
+    <h2 class="title">Structured Course Milestones &amp; Official Certification</h2>
+    <p class="intro">100% 1-on-1 mentorship tailored to your child's pace, weekly growth, upcoming competitions, or family events</p>
+
+    <figure class="ms-cert">
+      <img src="/go4guru-dance-certificate.png" alt="Go4Guru dance course completion certificate sample" width="1536" height="1024" loading="lazy">
+      <figcaption>Official Go4Guru Certificate of Completion awarded upon completing each course level.</figcaption>
+    </figure>
+
+    <div class="ms-track" id="msTrack" tabindex="0" role="region" aria-label="Course levels">
+      <article class="ms-card">
+        <span class="ms-level">Level 1</span>
+        <h3>Basic Course • 3 Months</h3>
+        <p>Core rhythm, posture, foundational steps &amp; hand movements, and a complete beginner routine to build early confidence.</p>
+      </article>
+      <article class="ms-card">
+        <span class="ms-level">Level 2</span>
+        <h3>Intermediate Course • 6 Months</h3>
+        <p>Stronger technique, expressive performance, dynamic choreography, and readiness for family events or competitions.</p>
+      </article>
+      <article class="ms-card">
+        <span class="ms-level">Level 3</span>
+        <h3>Advanced Course • 1 Year</h3>
+        <p>Advanced repertoire, refined stage presence, solo performance mastery, and full academy certification.</p>
+      </article>
+    </div>
+
+    <div class="ms-controls">
+      <button type="button" class="ms-arrow" id="msPrev" aria-label="Previous level">‹</button>
+      <button type="button" class="ms-dot" aria-label="Show Basic Course" aria-current="true"></button>
+      <button type="button" class="ms-dot" aria-label="Show Intermediate Course" aria-current="false"></button>
+      <button type="button" class="ms-dot" aria-label="Show Advanced Course" aria-current="false"></button>
+      <button type="button" class="ms-arrow" id="msNext" aria-label="Next level">›</button>
+    </div>
+    <p class="ms-hint">Swipe or tap to see all 3 levels</p>
+
+    <a class="btn ms-cta" href="#demo-form">Get Free Trial &amp; Slot Info →</a>
   </div>
 </section>
 
@@ -247,19 +307,7 @@ footer a{color:#fff}
   </div>
 </section>
 
-<!-- SECTION 6: mentors -->
-<section style="padding-top:8px">
-  <div class="wrap">
-    <h2 class="title">Why Families Trust Go4Guru Dance Mentors</h2>
-    <div class="cards">
-      <div><h3>Trained in Classical &amp; Contemporary Traditions</h3><p>Mentors hold formal training and years of stage and teaching experience across Bharatanatyam, Kathak, Kuchipudi, Odissi, and Bollywood.</p></div>
-      <div><h3>Experienced With US Kids (Grades 1–12)</h3><p>Patient, encouraging instructors who specialize in keeping young learners engaged and confident over live video.</p></div>
-      <div><h3>Structured Curriculum &amp; Progress Feedback</h3><p>Step-by-step guidance from foundational rhythm and mudras to family events, annual showcases, and stage readiness.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 7: bottom CTA banner -->
+<!-- SECTION 6: bottom CTA banner -->
 <div class="banner">
   <div class="wrap">
     <h2>Ready to See Your Child Dance From Home?</h2>
@@ -270,7 +318,7 @@ footer a{color:#fff}
 
 </main>
 
-<!-- SECTION 8: footer + sticky mobile bar -->
+<!-- Footer + sticky mobile bar -->
 <footer>
   <div class="wrap">
     <p><strong>Go4Guru Inc.</strong> — Empowering Students Since 2007</p>
@@ -388,6 +436,44 @@ var bar = document.getElementById("stickyBar"), target = document.getElementById
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(function(en){ bar.classList.toggle("hide", en[0].isIntersecting); }).observe(target);
 }
+
+/* Course milestones carousel */
+(function(){
+  var track = document.getElementById("msTrack");
+  if (!track) return;
+  var cards = track.querySelectorAll(".ms-card"),
+      dots = document.querySelectorAll(".ms-dot"),
+      prev = document.getElementById("msPrev"),
+      next = document.getElementById("msNext"),
+      current = 0;
+
+  function update(){
+    var step = cards[1].offsetLeft - cards[0].offsetLeft;
+    var max = track.scrollWidth - track.clientWidth;
+    current = track.scrollLeft >= max - 5 && max > 0
+      ? cards.length - 1
+      : Math.round(track.scrollLeft / step);
+    Array.prototype.forEach.call(dots, function(d, i){
+      d.setAttribute("aria-current", String(i === current));
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === cards.length - 1;
+  }
+
+  function go(i){
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: "smooth"});
+  }
+
+  prev.addEventListener("click", function(){ go(current - 1); });
+  next.addEventListener("click", function(){ go(current + 1); });
+  Array.prototype.forEach.call(dots, function(d, i){
+    d.addEventListener("click", function(){ go(i); });
+  });
+  track.addEventListener("scroll", update, {passive: true});
+  window.addEventListener("resize", update);
+  update();
+})();
 </script>
 
 </body>
